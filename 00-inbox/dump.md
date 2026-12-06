@@ -110,3 +110,44 @@ URL: https://github.com/akeranen/the-one
 2) Вычислительная мощность и заряд батареи соседа (успеет ли он посчитать задачу).
 3) Вероятность повторной встречи с этим соседом (или через цепочку посредников) по графу PRoPHET, чтобы забрать готовый результат вычислений до истечения дедлайна задачи (TTL).
 Привязать к кластерам: opportunistic-networks, distributed-computing, platform.
+
+### БЛОК 6. STATE-OF-THE-ART И ГЛАВНЫЙ ХАЙП (2024–2026): WASM-МИГРАЦИЯ, DECENTRALIZED AI И LEO/FANET
+
+25. [PAPER] Yuki Nakata, Katsuya Matsubara (Dec 2025) - "Self-Hosted WebAssembly Runtime for Runtime-Neutral Checkpoint/Restore in Edge-Cloud Continuum".
+Комментарий для агента: Прямое попадание в ядро нашей архитектуры! Авторы решают проблему сохранения состояния (Checkpoint/Restore) WASM-модулей так, чтобы дамп памяти и стека не зависел от конкретного движка (Wasmtime/WasmEdge) и железа при миграции между гетерогенными узлами. tier/s, type/paper, origin/intl. Кластеры: platform, heterogeneous-environments, distributed-computing.
+
+26. [PAPER] Daigo Fujii, Katsuya Matsubara, Yuki Nakata (2024) - "Stateful VM Migration Among Heterogeneous WebAssembly Runtimes for Efficient Edge-cloud Collaborations".
+Комментарий для агента: Живая миграция состояния (Stateful Migration) между гетерогенными WebAssembly-рантаймами. Критично для нашей платформы, когда мобильный узел в оппортунистической сети теряет связь или садится батарея, и нужно быстро скинуть недосчитанный WASM-контейнер соседу с другой архитектурой процессора. tier/s, type/paper, origin/intl. Кластеры: heterogeneous-environments, distributed-computing, platform.
+
+27. [PAPER] Reo Kuchida et al. (2026) - "LLMOffload: Cooperative Offloading for Efficient On-device LLM Reasoning" (Proceedings of the 23rd ACM EWSN 2026).
+Комментарий для агента: Ультрасвежая статья (2026) по кооперативному оффлоадингу тяжелых задач (инференс LLM) между ограниченными по ресурсам мобильными/edge-устройствами. Идеальный пример современного workload (полезной нагрузки) для тестирования нашей платформы в 4-й главе! tier/s, type/paper, origin/intl. Кластеры: distributed-computing, opportunistic-networks, heterogeneous-environments.
+
+28. [PAPER] Xiaozhe Yao (ETH Zurich), Youhe Jiang (Cambridge), Ilia Badanin (EPFL), Qinghao Hu (MIT), Ana Klimovic et al. (2026) - "OpenTela: Unifying Decentralized Computing Resources for Heterogeneous LLM Serving" (USENIX 2026).
+Комментарий для агента: Топовая работа от ETH Zurich, MIT и Кембриджа на USENIX 2026 про объединение децентрализованных гетерогенных ресурсов в единую вычислительную ткань. Обязательно разобрать их планировщик (scheduler) в 1-й главе как самый современный децентрализованный аналог, но указать, что они требуют более стабильной IP-связности, чем чистые OppNets/DTN. tier/s, type/paper, origin/intl. Кластеры: platform, distributed-computing, heterogeneous-environments.
+
+29. [REPO] Exo Labs (2024–2026) - "exo: Run your own AI cluster at home with everyday devices" (GitHub Repository).
+URL: https://github.com/exo-explore/exo
+Комментарий для агента: Главный опенсорсный хайп последних двух лет (десятки тысяч звезд на GitHub). Фреймворк автоматически находит поблизости гетерогенные устройства (iPhone, Android, MacBook, Linux с GPU, Raspberry Pi) через peer-to-peer дискаверинг и динамически режет нейросеть (pipeline partitioning) пропорционально мощности и памяти каждого устройства. Прямой индустриальный референс для нашей платформы! tier/s, type/repo, origin/intl. Кластеры: platform, heterogeneous-environments, distributed-computing.
+
+30. [PAPER] Seungeun Oh, Jinhyuk Kim, Jihong Park, Seong-Lyun Kim (Jan 2026) - "Communication-Efficient Hybrid Language Model via Uncertainty-Aware Opportunistic and Compressed Transmission" (IEEE Transactions on Communications).
+Комментарий для агента: Свежий IEEE TCOMM (2026) про оппортунистическую передачу данных со сжатием при распределенных вычислениях в нестабильных беспроводных каналах. Отличная математика по компромиссу между качеством вычислений и пропускной способностью короткого контакта. tier/a, type/paper, origin/intl. Кластеры: opportunistic-networks, distributed-computing.
+
+31. [PAPER] Huber Flores et al. (2026) - "Partitioning LLMs for Distributed On-Device Reasoning" (Estonian Research Council / Edge-Cloud Continuum Research).
+Комментарий для агента: Вводит и формализует термин "opportunistic distributed inference" — использование динамически появляющихся вокруг мобильных и edge-ресурсов через адаптивное размещение и миграцию вычислительных кусков. tier/a, type/paper, origin/intl. Кластеры: distributed-computing, opportunistic-networks, heterogeneous-environments.
+
+32. [PAPER] "Reducing Cold-Start Latency on the WebAssembly Edge via Locality and Network-Aware Scheduling" (arXiv, Nov 2026).
+Комментарий для агента: Свежайшее исследование (ноябрь 2026) по сетевому планированию и кэшированию WASM-артефактов на граничных узлах. Показывает, когда выгоднее переслать сам код (WASM-модуль), а когда — маршрутизировать данные к узлу, у которого этот модуль уже закэширован. tier/a, type/paper, origin/intl. Кластеры: platform, distributed-computing, heterogeneous-environments.
+
+33. [PAPER] "Satellite Intelligence: Distributed Training, Collaborative Inference, and LLM Adaptation in LEO Constellations" (arXiv, Oct 2026).
+Комментарий для агента: Новый горячий тренд применения DTN и оппортунистических сетей — рои низкоорбитальных спутников (LEO) и дронов, где окна контакта (contact windows) между узлами и наземными станциями жестко ограничены по времени, и вычисления нужно делать прямо на борту с оппортунистической маршрутизацией результатов. Сильнейший аргумент для раздела "Практическая значимость" во введении диссертации! tier/a, type/paper, origin/intl. Кластеры: opportunistic-networks, distributed-computing.
+
+34. [SPEC] Bytecode Alliance / W3C (2025–2026) - "WebAssembly 3.0 & WASI Preview 3 (Component Model)".
+Комментарий для агента: Стабилизация стандартов Wasm 3.0 (64-битная память, нативный сборщик мусора, обработка исключений) и компонентной модели WASI Preview 3 (асинхронный ввод-вывод и полиглот-компоненты через WIT-интерфейсы). Техническая база для 3-й главы (реализация платформы). tier/a, type/spec, origin/intl. Кластеры: platform, heterogeneous-environments.
+
+35. [PAPER] Отечественные исследования по роевым вычислениям на БПЛА (FANET) и D2D-оффлоадингу в сетях 5G/6G (2024–2026): работы групп ИППИ РАН (Хоров Е. М.), СПбГУТ (Кучерявый Е. А., Парамонов А. И.) и МФТИ по распределенной обработке данных на борту гетерогенных беспилотных групп в условиях эпизодической связности.
+Комментарий для агента: Самый актуальный российский вектор (ВАК/РИНЦ 2024–2026) — применение оппортунистических гетерогенных сетей для автономных роев БПЛА и IoT в зонах без сотовой инфраструктуры (сельское хозяйство, ЧС, Арктика). Дает убойное обоснование актуальности для российского диссовета. tier/s, type/paper, origin/ru. Кластеры: opportunistic-networks, heterogeneous-environments, distributed-computing.
+
+36. [THOUGHT] Идея: Использование распределенного инференса нейросетей (Pipeline Partitioning) как киллер-кейса для тестирования моей платформы.
+Это моя собственная мысль (`node/thought`).
+Суть: Раньше в диссертациях по оппортунистическим сетям в качестве тестовой задачи брали примитивный MapReduce (например, поиск по картинкам или подсчет хэшей). Это скучно и уже сто раз сделано. Если в 4-й главе (эксперименты) помимо классических DAG-задач показать, как моя платформа на базе WASM динамически режет и мигрирует слои нейросети (или пайплайн обработки видео с дронов/смартфонов) между гетерогенными узлами при обрывах связи (в стиле `exo` и `LLMOffload`, но поверх DTN-маршрутизации) — диссовет будет в восторге.
+Привязать к кластерам: platform, distributed-computing, heterogeneous-environments, opportunistic-networks.
