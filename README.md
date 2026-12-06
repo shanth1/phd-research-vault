@@ -24,6 +24,8 @@
    * `#type/paper` | `#type/book` | `#type/thesis` | `#type/repo` | `#type/video` | `#type/spec` | `#type/article`
 4. **Рейтинг качества (`tier/*`)**:
    * `#tier/s` | `#tier/a` | `#tier/b` | `#tier/c` | `#tier/unrated`
+5. **Происхождение (`origin/*`)**:
+   * `#origin/ru` (отечественные) | `#origin/intl` (зарубежные)
 
 *(В будущем добавится `#chapter/1`, `#chapter/2` и т.д. под главы диссертации).*
 
@@ -36,3 +38,5 @@
   `tag:#node/thought [[platform]]`
 * Все источники по оппортунистическим сетям:
   `tag:#node/source [[opportunistic-networks]]`
+* Все отечественные статьи для баланса списка литературы ВАК:
+  `tag:#node/source tag:#origin/ru`

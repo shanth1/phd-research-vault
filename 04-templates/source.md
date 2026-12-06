@@ -10,6 +10,7 @@ tags:
   - type/paper
   - status/unread
   - tier/unrated
+  - origin/intl
 ---
 
 ## Суть
